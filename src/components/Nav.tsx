@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/site";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Writing", href: "#writing" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Writing", href: "/#writing" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Nav() {
@@ -24,20 +25,20 @@ export function Nav() {
       className="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-md"
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#top" className="font-display text-lg font-semibold tracking-tight">
+        <Link href="/#top" className="font-display text-lg font-semibold tracking-tight">
           {profile.name.split(" ")[0]}
           <span className="text-accent">.</span>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className="text-sm text-text-muted transition-colors hover:text-text"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -75,14 +76,14 @@ export function Nav() {
         >
           <div className="flex flex-col gap-4">
             {links.map((l) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="text-sm text-text-muted hover:text-text"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
             <a
               href={profile.resumeUrl}

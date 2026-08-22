@@ -1,20 +1,23 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowUpRight, GitFork } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/site";
 import { revealItem } from "./Reveal";
 import { ProjectMedia } from "./ProjectMedia";
 
+const MotionLink = motion.create(Link);
+
 export function ProjectCard({ project: p }: { project: Project }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLAnchorElement>(null);
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rotateX = useSpring(useTransform(my, [0, 1], [6, -6]), { stiffness: 200, damping: 20 });
   const rotateY = useSpring(useTransform(mx, [0, 1], [-6, 6]), { stiffness: 200, damping: 20 });
 
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+  function handleMouseMove(e: React.MouseEvent<HTMLAnchorElement>) {
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     mx.set((e.clientX - rect.left) / rect.width);
@@ -27,8 +30,9 @@ export function ProjectCard({ project: p }: { project: Project }) {
   }
 
   return (
-    <motion.div
+    <MotionLink
       ref={ref}
+      href={`/work/${p.slug}`}
       variants={revealItem}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -55,30 +59,9 @@ export function ProjectCard({ project: p }: { project: Project }) {
           >
             {p.title}
           </h3>
-          <div className="flex shrink-0 gap-2">
-            {p.repo && (
-              <a
-                href={p.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${p.title} repository`}
-                className="grid h-9 w-9 place-items-center rounded-full border border-border text-text-muted transition-colors hover:border-border-strong hover:text-text"
-              >
-                <GitFork size={16} />
-              </a>
-            )}
-            {p.href && (
-              <a
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${p.title} live site`}
-                className="grid h-9 w-9 place-items-center rounded-full border border-border text-text-muted transition-colors hover:border-border-strong hover:text-text"
-              >
-                <ArrowUpRight size={16} />
-              </a>
-            )}
-          </div>
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border text-text-muted transition-all group-hover:border-border-strong group-hover:text-text group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <ArrowUpRight size={16} />
+          </span>
         </div>
 
         <p className={`mt-3 text-text-muted ${p.size === "lg" ? "max-w-xl text-base" : "text-sm"}`}>
@@ -96,6 +79,6 @@ export function ProjectCard({ project: p }: { project: Project }) {
           </span>
         ))}
       </div>
-    </motion.div>
+    </MotionLink>
   );
 }
