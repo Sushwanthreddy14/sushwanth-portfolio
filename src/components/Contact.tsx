@@ -1,10 +1,23 @@
 "use client";
 
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { profile } from "@/data/site";
 import { Reveal } from "./Reveal";
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable — the mailto link next to it still works.
+    }
+  }
+
   return (
     <section id="contact" className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
@@ -19,13 +32,26 @@ export function Contact() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href={`mailto:${profile.email}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-[#0a0a0c] transition-transform hover:-translate-y-0.5"
-            >
-              <Mail size={16} />
-              {profile.email}
-            </a>
+            <div className="inline-flex items-stretch overflow-hidden rounded-full bg-accent">
+              <a
+                href={`mailto:${profile.email}`}
+                className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#0a0a0c] transition-colors hover:bg-black/5"
+              >
+                <Mail size={16} />
+                {profile.email}
+              </a>
+              <button
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                title="Copy email address"
+                className="flex items-center justify-center border-l border-black/15 px-4 text-[#0a0a0c] transition-colors hover:bg-black/5"
+              >
+                {copied ? <Check size={16} /> : <Copy size={16} />}
+              </button>
+            </div>
+            {copied && (
+              <span className="font-mono text-xs text-accent">Copied to clipboard</span>
+            )}
             {profile.phone && (
               <a
                 href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}
